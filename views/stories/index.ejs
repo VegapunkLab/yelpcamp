@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YelpCamp</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css"
+        integrity="sha384-r4NyP46KrjDleawBgD5tp8Y7UzmLA05oM1iAEQ17CSuDqnUK2+k9luXQOfXJCJ4I" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.js"></script>
+<script src="https://cdn.maptiler.com/maptiler-sdk-js/v3.6.1/maptiler-sdk.umd.min.js"></script>
+<link href="https://cdn.maptiler.com/maptiler-sdk-js/v3.6.1/maptiler-sdk.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar sticky-top navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">YelpCamp</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup"
+            aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link" href="/stories/new">Add Your's</a>
+            </div>
+            
+        </div>
+    </div>
+</nav>
+
+   <% for (let story of stories){ %>
+<div class="card mb-3">
+    <div class="row">
+
+         <div class="col-md-4">
+        <% if(story.images.length){ %>
+            <img src="<%= story.images[0].url %>" class="card-img-top" alt="story image">
+        <% } %>
+        </div>
+    <div class="col-md-8">
+
+        <div class="card-body">
+            <h5 class="card-title"><%= story.title %></h5>
+            <p class="card-text"><%= story.description %></p>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">Submitted by <%= story.author.username%></li>
+            </ul>
+            <a href="/stories/<%= story._id %>">Read More</a>
+        </div>
+    </div>
+    </div>
+</div>
+<% } %>
+</body>
+    <%- include('../partials/footer')%>
+
+</html>
